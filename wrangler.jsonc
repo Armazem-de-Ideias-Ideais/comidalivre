@@ -1,0 +1,42 @@
+// Cloudflare Worker for Comida Livre: static SPA + small edge API.
+// Only PUBLIC values live here (Supabase URL and anon key are public by design;
+// table access is enforced by Row Level Security in Postgres).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "comidalivre",
+  "main": "worker/src/index.ts",
+  "compatibility_date": "2026-11-20",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/export/*", "/p/*"]
+  },
+  "observability": { "enabled": true },
+  "workers_dev": false,
+  "vars": {
+    "SUPABASE_URL": "",
+    "SUPABASE_ANON_KEY": "",
+    "SITE_URL": "http://localhost:8787"
+  },
+  "env": {
+    "staging": {
+      "name": "comidalivre-staging",
+      "routes": [{ "pattern": "comidalivre-staging.armazemdeideias.org", "custom_domain": true }],
+      "vars": {
+        "SUPABASE_URL": "",
+        "SUPABASE_ANON_KEY": "",
+        "SITE_URL": "https://comidalivre-staging.armazemdeideias.org"
+      }
+    },
+    "production": {
+      "name": "comidalivre",
+      "routes": [{ "pattern": "comidalivre.armazemdeideias.org", "custom_domain": true }],
+      "vars": {
+        "SUPABASE_URL": "",
+        "SUPABASE_ANON_KEY": "",
+        "SITE_URL": "https://comidalivre.armazemdeideias.org"
+      }
+    }
+  }
+}
