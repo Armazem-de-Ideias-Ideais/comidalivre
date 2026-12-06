@@ -15,8 +15,8 @@
   "observability": { "enabled": true },
   "workers_dev": false,
   "vars": {
-    "SUPABASE_URL": "",
-    "SUPABASE_ANON_KEY": "",
+    "SUPABASE_URL": "https://qyrgtnkhsebudioaedbh.supabase.co",
+    "SUPABASE_ANON_KEY": "sb_publishable_94beSvceZsSVpchtFP9Srw_SzgI4EOf",
     "SITE_URL": "http://localhost:8787"
   },
   "env": {
@@ -24,8 +24,8 @@
       "name": "comidalivre-staging",
       "routes": [{ "pattern": "comidalivre-staging.armazemdeideias.org", "custom_domain": true }],
       "vars": {
-        "SUPABASE_URL": "",
-        "SUPABASE_ANON_KEY": "",
+        "SUPABASE_URL": "https://qyrgtnkhsebudioaedbh.supabase.co",
+        "SUPABASE_ANON_KEY": "sb_publishable_94beSvceZsSVpchtFP9Srw_SzgI4EOf",
         "SITE_URL": "https://comidalivre-staging.armazemdeideias.org"
       }
     },
@@ -33,8 +33,8 @@
       "name": "comidalivre",
       "routes": [{ "pattern": "comidalivre.armazemdeideias.org", "custom_domain": true }],
       "vars": {
-        "SUPABASE_URL": "",
-        "SUPABASE_ANON_KEY": "",
+        "SUPABASE_URL": "https://qyrgtnkhsebudioaedbh.supabase.co",
+        "SUPABASE_ANON_KEY": "sb_publishable_94beSvceZsSVpchtFP9Srw_SzgI4EOf",
         "SITE_URL": "https://comidalivre.armazemdeideias.org"
       }
     }

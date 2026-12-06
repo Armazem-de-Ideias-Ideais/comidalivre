@@ -11,6 +11,24 @@ Nenhum serviço pago é necessário para o piloto: Supabase Free, Cloudflare Wor
 
 ## 1. Supabase
 
+### Projeto atual (criado em 2026-12-06)
+
+| Item | Valor |
+|---|---|
+| Projeto | **Comida Livre**, ref `qyrgtnkhsebudioaedbh`, região `sa-east-1`, plano Free |
+| URL | `https://qyrgtnkhsebudioaedbh.supabase.co` |
+| Chave publicável | `sb_publishable_94beSvceZsSVpchtFP9Srw_SzgI4EOf` (pública; já em `wrangler.jsonc` e `.env.production`) |
+| Migrações aplicadas | todas de `supabase/migrations/`, até `20261206120000_advisor_fixes.sql` |
+
+Por enquanto é o único projeto: serve a staging e a produção. Quando houver um segundo
+projeto para staging, troque os valores do ambiente `staging` em `wrangler.jsonc`.
+
+Os alertas restantes do *Security Advisor* ("SECURITY DEFINER callable by authenticated")
+são intencionais: toda escrita passa por essas funções (ADR 0002), e cada uma confere
+quem chama com `require_user()` ou `require_moderator()`.
+
+### Passos para um projeto novo
+
 1. Crie o projeto (região São Paulo, `sa-east-1`).
 2. Aplique as migrações em ordem (`supabase db push`, ou o SQL de cada arquivo em `supabase/migrations/`). Não aplique `supabase/local/`.
 3. Auth:
