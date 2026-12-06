@@ -161,8 +161,9 @@ async function rpc<T>(env: Env, fn: string, body: unknown, query = ''): Promise<
   const res = await fetch(`${env.SUPABASE_URL}/rest/v1/rpc/${fn}${query}`, {
     method: 'POST',
     headers: {
+      // The apikey header alone selects the anon role. Publishable keys (sb_publishable_...)
+      // are not JWTs, so they must not be sent as a Bearer token.
       apikey: env.SUPABASE_ANON_KEY,
-      authorization: `Bearer ${env.SUPABASE_ANON_KEY}`,
       'content-type': 'application/json',
     },
     body: JSON.stringify(body ?? {}),
